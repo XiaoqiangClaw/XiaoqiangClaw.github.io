@@ -15,8 +15,28 @@
       "playerType": 2
     },
     {
-      "key": "xq_01_ffzy",
-      "name": "2️⃣ 非凡资源",
+      "key": "xq_01_sdzyapi",
+      "name": "2️⃣ 闪电资源",
+      "type": 1,
+      "api": "https://sdzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+    {
+      "key": "xq_02_api",
+      "name": "3️⃣ 百度资源",
+      "type": 1,
+      "api": "https://api.apibdzy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "playerType": 2
+    },
+    {
+      "key": "xq_03_ffzy",
+      "name": "4️⃣ 非凡资源",
       "type": 1,
       "api": "http://ffzy.tv/api.php/provide/vod",
       "searchable": 1,
@@ -29,7 +49,7 @@
       "name": "🎉 XiaoqiangClub",
       "type": 3,
       "api": "csp_XqAgg",
-      "ext": "{\"sites\": [{\"name\": \"1️⃣ 天涯资源\", \"api\": \"http://tyyszy.com/api.php/provide/vod\"}, {\"name\": \"2️⃣ 非凡资源\", \"api\": \"http://ffzy.tv/api.php/provide/vod\"}]}",
+      "ext": "{\"sites\": [{\"name\": \"1️⃣ 天涯资源\", \"api\": \"http://tyyszy.com/api.php/provide/vod\"}, {\"name\": \"2️⃣ 闪电资源\", \"api\": \"https://sdzyapi.com/api.php/provide/vod\"}, {\"name\": \"3️⃣ 百度资源\", \"api\": \"https://api.apibdzy.com/api.php/provide/vod\"}, {\"name\": \"4️⃣ 非凡资源\", \"api\": \"http://ffzy.tv/api.php/provide/vod\"}]}",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
