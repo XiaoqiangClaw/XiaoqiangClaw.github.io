@@ -794,7 +794,7 @@ const httpPost = (url, bodyStr, timeout) =>
     }
   });
 
-const resolveViaBackend = async (cfg, backend, id, quality, expect) => {
+const resolveViaBackend = async (cfg, backend, id, quality, expect, songKey) => {
   // 两步式后端（yinyueku）：id 此时是「歌名 歌手」关键词
   if (backend.twoStep === 'yinyueku') {
     const out = await yinyuekuResolve(id, backend.sourceKey, backend.timeout, expect);
@@ -805,10 +805,14 @@ const resolveViaBackend = async (cfg, backend, id, quality, expect) => {
   const url = backend.url(id, mapped);
   const res = await httpGet(url, backend.headers, backend.timeout, backend.followRedirect);
   if (res.direct) {
-    const songKey = expect && (expect.name || '') + '|' + (expect.singer || '');
+    // 🔴 2026-11-30 修复误判：这里原来用「歌名|歌手」当 key，而 resolveSource 用
+    //    「id|歌名 歌手」当 key，同一首歌两次记账 key 不同 → 反广告层把正常后端
+    //    （实测 kw/nxinxz-kw）误判为「对不同歌曲返回同一条 URL」并整会话停用。
+    //    统一由 resolveSource 传入同一把 songKey。
+    const key = songKey || ((expect && expect.name || '') + '|' + (expect && expect.singer || ''));
     const v = await verifyAudio(quotePath(res.direct), expect);
     if (!v.ok) throw new Error('direct-not-verified: ' + v.reason);
-    noteStaticHit(backend.name, res.direct, songKey);
+    noteStaticHit(backend.name, res.direct, key);
     return res.direct;
   }
   let out = null;
@@ -856,7 +860,7 @@ const resolveSource = async (srcKey, info, requestedQuality) => {
       if ((b.keywordMode || cfg.keywordMode) && !keyword) continue;
       if (backendPoisoned[b.name]) continue;   // 静态文件后端，本会话停用
       try {
-        let u = await resolveViaBackend(cfg, b, useKeyword ? keyword : id, q, expect);
+        let u = await resolveViaBackend(cfg, b, useKeyword ? keyword : id, q, expect, songKey);
         u = quotePath(u);
         if (!/^https?:\/\//i.test(u)) throw new Error('bad url');
         // 内容校验：拒绝 HTML / 空文件 / 占位音频 / 广告语音 / 时长过短 / 歌名不符
